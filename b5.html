@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}College Portal{% endblock %}</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+</head>
+<body>
+    <main>
+    {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
+
+{% extends "base.html" %}
+
+{% block title %}{{ student.name }} - Details{% endblock %}
+
+{% block content %}
+<div class="student-card">
+    <h1>{{ student.name }} (ID: {{ student.id }})</h1>
+    <ul>
+        <li><strong>Course:</strong> {{ student.course }}</li>
+        <li><strong>City:</strong> {{ student.city }}</li>
+        <li><strong>Marks:</strong> {{ student.marks }}</li>
+        <li>
+            <strong>Result:</strong>
+            {% if student.marks >= 33 %}
+                <span class="status-pass">Pass</span>
+            {% else %}
+                <span class="status-fail">Fail</span>
+            {% endif %}
+        </li>
+    </ul>
+</div>
+{% endblock %}
+
+{% extends "base.html" %}
+
+{% block title %}Student Not Found{% endblock %}
+
+{% block content %}
+<div class="error-box">
+    <h1>404 - Student Not Found</h1>
+    <p>No student record exists with ID <strong>{{ student_id }}</strong>.</p>
+</div>
+{% endblock %}
